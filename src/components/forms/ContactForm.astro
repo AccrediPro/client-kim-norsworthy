@@ -70,6 +70,12 @@ const retryId = `${id}-retry`;
       rows={6}
     />
 
+    <!-- Honeypot field — hidden from humans, catches bots -->
+    <div aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; opacity: 0; height: 0; overflow: hidden;">
+      <label for="company_fax">Company Fax (leave blank)</label>
+      <input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off" />
+    </div>
+
     <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
       <p class="text-sm text-gray-500 font-body">
         <span class="text-red-500">*</span> Required fields
@@ -174,7 +180,7 @@ const retryId = `${id}-retry`;
       return {
         isValid: Object.keys(errors).length === 0,
         errors,
-        data: { name, email, phone: formData.get('phone')?.toString().trim() || '', message }
+        data: { name, email, phone: formData.get('phone')?.toString().trim() || '', message, company_fax: formData.get('company_fax')?.toString() || '' }
       };
     }
 
